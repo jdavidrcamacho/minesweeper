@@ -1,19 +1,24 @@
 [tool.poetry]
 name = "minesweeper"
-version = "0.1.0"
+version = "0.2.0"
 description = "A simple Tkinter-based Minesweeper game"
-authors = ["João Camacho <jdavidrcamacho@gmail.com>"]
+authors = ["João Camacho <jdavidrcamacho@protonmail.com>"]
 license = "MIT"
 readme = "README.md"
-packages = [{ include = "minesweeper" }]
+packages = [{ include = "mines.py", from = "src" }]
 
 [tool.poetry.dependencies]
 python = "^3.8"
-numpy = "^1.24"
-pillow = "^10.0"
 
-[tool.poetry.dev-dependencies]
-# Add development dependencies here if needed (e.g., black, flake8)
+[tool.poetry.scripts]
+minesweeper = "mines:main"
+
+[tool.poetry.group.dev.dependencies]
+black = { version = "^24.10", python = ">=3.10" }
+isort = { version = "^5.13", python = ">=3.10" }
+flake8 = { version = "~7.3.0", python = ">=3.10" }
+mypy = { version = "~1.20.2", python = ">=3.10" }
+pydocstyle = { version = "^6.3", extras = ["toml"], python = ">=3.10" }
 
 [build-system]
 requires = ["poetry-core"]
@@ -34,7 +39,6 @@ exclude = '''
 [tool.isort]
 profile = "black"
 line_length = 88
-known_third_party = ["numpy", "PIL"]
 skip = ["venv", ".venv"]
 
 [tool.mypy]

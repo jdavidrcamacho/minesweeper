@@ -1,83 +1,34 @@
 # 🧨 Minesweeper
 
-A simple Python version of the classic Microsoft Minesweeper game, built with `tkinter`. This is a fun terminal-friendly GUI game for learning or nostalgic fun.
+Kalimotxo's Minesweeper is a desktop game built with Python and Tkinter.
 
-![Minesweeper Screenshot](assets/mine.png)
+![Original Minesweeper artwork](assets/mine.png)
 
-## 🚀 Features
+## Run the game
 
-- Interactive GUI built with `tkinter`
-- Customizable grid size and number of mines
-- Basic visual feedback for mine hits and number hints
-- Clean and modular codebase with type hints and docstrings
+Use Python 3.8 or newer with Tkinter and a graphical desktop. Run `python -m tkinter` to check that Tkinter can open a window. Some Linux distributions ship Tkinter separately.
 
-## 🛠 Requirements
-
-- Python 3.8+
-- Managed with [Poetry](https://python-poetry.org/)
-
-## ⚙️ Setup & Installation
-
-Clone the repository, then install dependencies using Poetry:
+From the repository, run either launcher.
 
 ```bash
-poetry install
-```
-
-Activate the virtual environment:
-
-```bash
-poetry shell
-```
-
-▶️ How to Run
-
-Inside the Poetry shell or your activated environment:
-
-```
+python mines.py
 python src/mines.py
 ```
 
-Or with IPython:
+With Poetry, you can also run `poetry install` followed by `poetry run minesweeper`.
 
-```
-%run src/mines.py
-```
+## Play
 
-    Note: The image file assets/mine.png must exist for the GUI to display correctly.
+- Click a covered cell or focus it and press Space to reveal it. Your first reveal is always safe.
+- Right-click or press F on a focused cell to toggle a flag. Flags protect cells from being opened, including during automatic reveals.
+- Numbers show how many mines touch a cell. Empty cells automatically reveal neighboring safe cells.
+- Reveal every safe cell to win. Selecting a mine ends the game and shows where the mines were.
+- Select **New Game** to start a fresh board using the current settings. You can set 1–24 rows, 1–30 columns, and any mine count below the number of cells.
 
-💡 Development & Checks
+## Development
 
-You can run formatting, linting, typing, and docstring checks using make (if you have a Makefile):
+Use Python 3.10 or newer for development. Run `poetry install` to install the development tools into the project environment. Then run `make static-check` to check formatting, lint, types, and docstrings. Use `make format-fix` to apply formatting. The static checks and formatter use Poetry's environment automatically.
 
-```
-make static-check
-```
+Run `make test` to check the game rules with your current Python interpreter.
 
-To automatically fix formatting issues:
-
-```
-make format-fix
-```
-
-📦 Project Structure
-
-```
-minesweeper/
-├── src/
-│   └── mines.py          # Main game logic and GUI
-├── assets/
-│   └── mine.png          # Mine image used in GUI
-├── pyproject.toml        # Poetry configuration and dependencies
-├── Makefile              # Dev automation tasks
-└── README.md             # You're reading it!
-```
-
-👨‍💻 Author
-
-2019–2025 — João Camacho
-
-Feel free to contribute, fork, or suggest improvements!
-
-
----
+2019–2026 — João Camacho
